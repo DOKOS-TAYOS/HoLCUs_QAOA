@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: If you use this software or the associated paper, please cite it using these metadata.
+title: "Fast Expectation Value Calculation Speedup of Quantum Approximate Optimization Algorithm: HoLCUs QAOA"
+authors:
+  - family-names: Mata Ali
+    given-names: Alejandro
+    email: alejandro.mata@itcl.es
+    affiliation: "Instituto Tecnológico de Castilla y León, Burgos, Spain"
+license: Apache-2.0
+repository-code: "https://github.com/DOKOS-TAYOS/HoLCUs_QAOA"
+url: "https://arxiv.org/abs/2503.01748"
+year: 2025
+type: software
+identifiers:
+  - type: other
+    value: "arXiv:2503.01748"
+    description: arXiv preprint identifier
+  - type: doi
+    value: 10.48550/arXiv.2503.01748
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Mata Ali
+      given-names: Alejandro
+  title: "Fast Expectation Value Calculation Speedup of Quantum Approximate Optimization Algorithm: HoLCUs QAOA"
+  year: 2025
+  doi: 10.48550/arXiv.2503.01748
+  url: "https://arxiv.org/abs/2503.01748"
+  identifiers:
+    - type: other
+      value: "arXiv:2503.01748"
+      description: arXiv preprint identifier

@@ -39,13 +39,65 @@ Not vendored; install and license separately. The notebook targets **Qiskit 1.3.
 | Matplotlib | Plotting | PSF-based |
 | pylatexenc | Circuit drawing support | MIT |
 
-Install example (as in the notebook):
+## Reproducing the notebook
+
+The repository is frozen during manuscript review (see [maintenance](MAINTENANCE.md)).
+The notebook was designed for a Colab-style environment and its setup cell
+**unconditionally installs qiskit-aer-gpu**, in addition to Qiskit 1.3.2,
+Matplotlib and pylatexenc. Do not run that cell blindly on a CPU-only machine.
+
+### CPU-only preparation (candidate)
+
+Use a fresh checkout and an isolated Python environment compatible with
+Qiskit 1.3.2 and its simulator. The following is an illustrative Python 3.12
+setup, not a recovered lock file or a validated historical environment.
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/DOKOS-TAYOS/HoLCUs_QAOA.git
+cd HoLCUs_QAOA
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install qiskit==1.3.2 qiskit-aer numpy scipy matplotlib pylatexenc notebook
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -c "from qiskit_aer import AerSimulator; print(AerSimulator().available_devices())"
+.\.venv\Scripts\python.exe -m notebook HoLCUs_QAOA.ipynb
+```
+
+Linux/Bash:
 
 ```bash
-pip install qiskit==1.3.2 matplotlib pylatexenc qiskit-aer
-# optional GPU simulator:
-# pip install qiskit-aer-gpu
+git clone https://github.com/DOKOS-TAYOS/HoLCUs_QAOA.git
+cd HoLCUs_QAOA
+python3.12 -m venv .venv
+.venv/bin/python -m pip install qiskit==1.3.2 qiskit-aer numpy scipy matplotlib pylatexenc notebook
+.venv/bin/python -m pip check
+.venv/bin/python -c "from qiskit_aer import AerSimulator; print(AerSimulator().available_devices())"
+.venv/bin/python -m notebook HoLCUs_QAOA.ipynb
 ```
+
+Stop if dependency resolution or the import fails. The device query is an
+installation diagnostic, not validation of the HoLCUs workflow. Use this
+environment as the kernel. Skip the GPU installation cell and inspect all
+later simulator/device settings before running a small circuit. If a
+later cell explicitly requires GPU, stop or adapt a separate untracked copy
+for CPU use; do not modify the committed notebook. A complete CPU-only run
+has not been verified.
+
+### GPU environment and historical benchmarks
+
+For GPU reproduction, use a separate compatible Linux/Colab environment with
+an authorized CUDA-capable device and a simulator build compatible with
+Qiskit 1.3.2. Install qiskit-aer-gpu in that environment instead of the CPU
+Aer distribution, not on top of it. Verify the driver/runtime compatibility
+and Aer device availability before executing any benchmark. The original
+notebook does not establish a fully pinned modern GPU stack.
+
+Inspect the recorded timing artifacts and figures listed above before running
+new experiments. Record the source revision, resolved package versions,
+device, parameters and seeds. Save new outputs separately and do not overwrite
+the historical artifacts. New CPU timing is not directly comparable to the
+original GPU timing. No notebook, dependencies or timing files have changed.
 
 ## How to cite
 
